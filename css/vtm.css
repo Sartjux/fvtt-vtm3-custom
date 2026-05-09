@@ -1,0 +1,377 @@
+/* ============================================================
+   ОСНОВНИЙ КОНТЕЙНЕР ТА ТЕКСТУРА
+   ============================================================ */
+.vtm.sheet.actor .window-content {
+    background-color: #e8e5df; 
+    background-image: url("../img/parchment.png"); 
+    background-size: 100% 100%; 
+    background-repeat: no-repeat;
+    background-position: top left;
+    color: #111; 
+    font-family: "Palatino Linotype", serif;
+    padding: 20px; 
+    text-shadow: 0px 0px 4px rgba(255, 255, 255, 0.9), 0px 0px 2px rgba(255, 255, 255, 0.8); 
+}
+
+/* Структура: Меню зліва, Контент справа */
+.vtm.sheet.actor .vtm-sheet-container {
+    display: flex !important;
+    flex-direction: row !important;
+    position: relative !important; 
+    height: 100%;
+}
+
+/* ============================================================
+   ЛІВА ПАНЕЛЬ ВКЛАДОК (ВЕРТИКАЛЬНА)
+   ============================================================ */
+.vertical-tabs {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 42px;
+    gap: 8px;
+    margin-right: 15px; 
+    border-right: 2px solid rgba(90, 0, 0, 0.3);
+    padding-right: 10px;
+    padding-top: 10px;
+}
+
+.vertical-tabs .item {
+    background: #5a0000;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    border: 2px solid #333;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    text-decoration: none;
+}
+
+.vertical-tabs .item:hover {
+    background: #8a0303;
+    transform: scale(1.1);
+}
+
+.vertical-tabs .item.active {
+    background: #ffcc00; 
+    color: #000;
+    border-color: #8a0303;
+    transform: scale(1.1);
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   КОНТЕНТ ТА ШАПКА
+   ============================================================ */
+.sheet-content-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.sheet-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.vtm-header-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #5a0000;
+    padding-bottom: 20px !important; 
+    padding-right: 85px !important; 
+}
+
+.vtm-header-column { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.vtm-header-item { display: flex; justify-content: space-between; align-items: center; }
+.vtm-header-item label { font-weight: bold; margin-right: 10px; }
+.vtm-header-item input {
+    width: 60%; background: transparent; border: none; border-bottom: 1px solid #999; font-family: inherit;
+}
+
+.vtm-section-header {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #5a0000;
+    text-transform: uppercase;
+    border-top: 1px solid #5a0000;
+    border-bottom: 1px solid #5a0000;
+    background: rgba(90, 0, 0, 0.1);
+}
+
+/* ============================================================
+   КНОПКИ ДІЙ (FRENZY / SOAK)
+   ============================================================ */
+.vtm-action-buttons {
+    position: absolute !important;
+    top: 10px !important;     
+    right: 0px !important;    
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;     
+    z-index: 100 !important;
+}
+
+.vtm-action-buttons .action-btn {
+    background: #5a0000 !important;
+    color: white !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    border: 2px solid #333 !important;
+    transition: all 0.2s !important;
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.6) !important;
+}
+
+.vtm-action-buttons .custom-icon {
+    width: 36px !important;  
+    height: 36px !important; 
+    object-fit: contain !important;
+}
+
+/* ============================================================
+   ДИНАМІЧНИЙ СПИСОК ДИСЦИПЛІН (DRAG & DROP)
+   ============================================================ */
+.vtm-disciplines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+}
+
+.vtm-discipline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dotted #8a0303;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+.disc-name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.item-img {
+    border: 1px solid #5a0000;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.1);
+    object-fit: cover;
+}
+
+.disc-name-label {
+    font-weight: bold;
+    color: #5a0000;
+    cursor: pointer;
+    font-size: 16px;
+    transition: text-shadow 0.2s;
+}
+
+.disc-name-label:hover {
+    text-shadow: 0 0 5px rgba(138, 3, 3, 0.5);
+}
+
+.item-controls {
+    margin-left: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.item-delete {
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.item-delete:hover {
+    color: #8a0303;
+}
+
+/* ============================================================
+   ХАРАКТЕРИСТИКИ ТА КРАПКИ
+   ============================================================ */
+/* ВИПРАВЛЕНО: Додано .vtm-advantages-grid для сітки з трьох колонок */
+.vtm-3-cols, .vtm-advantages-grid { display: flex; justify-content: space-between; gap: 20px; }
+.vtm-col { flex: 1; }
+.vtm-col h3 { text-align: center; border-bottom: 1px solid #ccc; margin-bottom: 10px; }
+
+/* ВИПРАВЛЕНО: Додано клас для центральної колонки статусів (Людяність, Воля, Кров) */
+.vtm-center-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 15px;
+}
+
+.stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.stat-row label { flex: 1; cursor: pointer; transition: color 0.2s; }
+.stat-row label:hover { color: #8a0303; text-shadow: 0 0 3px rgba(138, 3, 3, 0.4); }
+
+/* Крапки (Dots) */
+.dot-bar {
+    width: 120px; height: 14px;
+    background-image: radial-gradient(circle, #aaa 40%, transparent 45%);
+    background-size: 15px 14px; background-repeat: repeat-x;
+    cursor: pointer; position: relative;
+}
+.dot-fill {
+    height: 100%;
+    background-image: radial-gradient(circle, #8a0303 40%, transparent 45%); 
+    background-size: 15px 14px; background-repeat: repeat-x;
+    pointer-events: none; 
+}
+
+/* Квадратики (Squares) */
+.square-bar {
+    width: 150px; height: 14px;
+    background-image: linear-gradient(to right, #aaa 80%, transparent 20%);
+    background-size: 15px 14px; cursor: pointer;
+}
+.square-fill {
+    height: 100%;
+    background-image: linear-gradient(to right, #8a0303 80%, transparent 20%);
+    background-size: 15px 14px;
+}
+
+/* Спеціалізації */
+.vtm-ability-block { display: flex; flex-direction: column; margin-bottom: 3px; }
+.spec-input {
+    width: 90%; align-self: flex-end; font-size: 11px; font-style: italic;
+    background: transparent; border: none; border-bottom: 1px dotted #8a0303;
+    color: #5a0000; margin-top: -2px; margin-bottom: 6px; padding-left: 5px; outline: none;
+}
+
+/* ============================================================
+   ЗДОРОВ'Я
+   ============================================================ */
+.health-tracker { text-align: center; margin-bottom: 15px; }
+.health-status { font-weight: bold; margin-bottom: 5px; }
+.health-boxes { display: flex; justify-content: center; gap: 5px; }
+.h-box {
+    width: 22px; height: 22px; border: 2px solid #000; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; font-size: 18px; font-weight: 900;
+    box-sizing: border-box;
+}
+.h-box.damage-0 { color: transparent !important; }
+
+/* Кольори здоров'я */
+.h-box.h-color-1 { background-color: #ffffff; } 
+.h-box.h-color-5 { background-color: #ff0000; color: #fff; } 
+.h-box.h-color-7 { background-color: #000000; color: #fff; }
+
+/* ============================================================
+   РЕДАКТОРИ ТА ДІАЛОГИ
+   ============================================================ */
+.editor {
+    min-height: 200px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid #999;
+    padding: 8px;
+    font-family: inherit;
+}
+
+.vtm-roll-dialog { font-family: "Palatino Linotype", serif; }
+.vtm-dialog-section { border: 1px solid #8a0303; padding: 10px; margin-bottom: 10px; background: rgba(255,255,255,0.5); }
+.vtm-btn { background: #5a0000; color: white; border: 1px solid #333; cursor: pointer; padding: 5px; }
+.vtm-btn.active { background: #ffcc00; color: black; }
+
+/* --- ТАБЛИЦЯ ЗБРОЇ --- */
+.vtm-weapons-list {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.vtm-weapon-header {
+    display: flex;
+    font-weight: bold;
+    border-bottom: 2px solid #5a0000;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    color: #5a0000;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-right: 50px; /* ВИПРАВЛЕНО: Відступ, щоб кнопки дії не налазили */
+}
+
+.vtm-weapon-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(138, 3, 3, 0.2);
+    padding: 5px 0;
+}
+
+.w-name-wrapper { flex: 2; display: flex; align-items: center; gap: 10px; }
+.w-name { flex: 2; }
+.w-stat { flex: 1; text-align: center; }
+.w-value { flex: 1; text-align: center; font-weight: bold; }
+.w-controls { flex: 0 0 30px; }
+
+.item-name-label {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.item-name-label:hover {
+    color: #8a0303;
+    text-decoration: underline;
+}
+
+/* Стиль для кнопок кидка (кубик/приціл) */
+.item-roll {
+    color: #5a0000;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.item-roll:hover {
+    color: #ffcc00;
+    text-shadow: 0 0 4px #8a0303;
+    transform: scale(1.2);
+}
+
+/* Портрет на аркуші */
+.vtm-portrait-container {
+    flex: 0 0 120px;
+    height: 120px;
+    margin-right: 15px;
+    border: 3px solid #5a0000;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #222;
+}
+
+.vtm-portrait-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.vtm-portrait-container img:hover {
+    filter: brightness(1.2);
+}

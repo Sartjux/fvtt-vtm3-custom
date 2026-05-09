@@ -1,0 +1,84 @@
+{
+  "Actor": {
+    "types": ["vampire"],
+    "vampire": {
+      "headers": {
+        "player": "",
+        "chronicle": "",
+        "nature": "",
+        "demeanor": "",
+        "clan": "",
+        "generation": "",
+        "haven": "",
+        "concept": ""
+      },
+      "attributes": {
+        "strength": { "value": 1, "max": 8 },
+        "dexterity": { "value": 1, "max": 8 },
+        "stamina": { "value": 1, "max": 8 },
+        "charisma": { "value": 1, "max": 8 },
+        "manipulation": { "value": 1, "max": 8 },
+        "appearance": { "value": 1, "max": 8 },
+        "perception": { "value": 1, "max": 8 },
+        "intelligence": { "value": 1, "max": 8 },
+        "wits": { "value": 1, "max": 8 }
+      },
+      "abilities": {
+        "talents": {
+          "Атлетика": 0, "Бійка": 0, "Емпатія": 0, "Експресія": 0, "Залякування": 0, "Лідерство": 0, "Хитрість": 0, "Ухилення": 0, "Інтуїція": 0, "Проникливість": 0
+        },
+        "skills": {
+          "Виживання": 0, "Виконання": 0, "Етикет": 0, "Злодійство": 0, "Кермування": 0, "Прихованість": 0, "Ремісництво": 0, "Стрільба": 0, "Тварини": 0, "Фехтування": 0
+        },
+        "knowledges": {
+          "Академізм": 0, "Закони": 0, "Інформатика": 0, "Історія": 0, "Медицина": 0, "Окультизм": 0, "Політика": 0, "Природознавство": 0, "Розслідування": 0, "Фінанси": 0
+        }
+      },
+      "specializations": {
+        "talents": {},
+        "skills": {},
+        "knowledges": {}
+      },
+      "customDisciplines": {
+        "0": { "name": "", "value": 0 },
+        "1": { "name": "", "value": 0 },
+        "2": { "name": "", "value": 0 },
+        "3": { "name": "", "value": 0 },
+        "4": { "name": "", "value": 0 },
+        "5": { "name": "", "value": 0 }
+      },
+      "rituals": "",
+      "inventory": "",
+      "biography": "",
+      "advantages": {
+        "virtues": {
+          "Сумління": 0,
+          "Самоконтроль": 0,
+          "Сміливість": 0
+        },
+        "humanity": { "value": 0, "max": 10 },
+        "willpower": { "value": 0, "max": 10, "temporary": 0 },
+        "bloodpool": { "value": 0, "max": 10 },
+        "health": { "damage": [0, 0, 0, 0, 0, 0, 0] },
+        "experience": { "value": 0 }
+      }
+    }
+  },
+  "Item": {
+    "types": ["discipline", "weapon", "armor"],
+    "discipline": {
+      "value": 0,
+      "pool": "",
+      "description": ""
+    },
+    "weapon": {
+      "damage": "",
+      "conceal": "",
+      "description": ""
+    },
+    "armor": {
+      "soak": 0,
+      "description": ""
+    }
+  }
+}
